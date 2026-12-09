@@ -78,3 +78,11 @@ test('the fixed atmosphere responds more deeply', () => {
     assert.match(styles, /\.glyph-ring[^}]*var\(--smooth-x\) \* 13px/);
     assert.match(styles, /\.orbital-system[^}]*var\(--smooth-x\) \* -11px/);
 });
+
+test('the body is not a scroll container, so sticky can work', () => {
+    const styles = css();
+    const body = (styles.match(/\nbody \{[^}]*\}/) || [''])[0];
+    assert.ok(!/overflow-x:\s*hidden/.test(body), 'overflow-x:hidden on body turns it into a scroll container and breaks position:sticky');
+    const html = (styles.match(/\nhtml \{[^}]*\}/) || [''])[0];
+    assert.match(html, /overflow-x:\s*hidden/, 'the horizontal clip belongs on html so it propagates to the viewport');
+});

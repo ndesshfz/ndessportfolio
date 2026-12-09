@@ -83,6 +83,9 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
+  /* Clipped on the root, where it propagates to the viewport. On body it would
+     turn body into a scroll container and kill position: sticky. */
+  overflow-x: hidden;
   background: var(--surface-deep);
   color-scheme: dark;
   font-optical-sizing: auto;
@@ -101,7 +104,6 @@ body {
   font-size: 15px;
   line-height: 1.6;
   letter-spacing: 0.005em;
-  overflow-x: hidden;
 }
 
 /* Film grain */
