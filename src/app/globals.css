@@ -965,6 +965,9 @@ main {
   width: 100%;
   display: grid;
   grid-template-columns: minmax(250px, 0.9fr) minmax(320px, 1.1fr);
+  /* Start-aligned so the sticky preview has room to travel inside the row. */
+  align-items: start;
+  min-height: clamp(520px, 74svh, 760px);
   gap: clamp(26px, 5vw, 76px);
   padding: 32px 0;
   background: none;
@@ -993,6 +996,15 @@ main {
 
 .project-preview {
   overflow: hidden;
+  position: sticky;
+  top: 14svh;
+  height: clamp(220px, 28vw, 380px);
+  will-change: transform;
+  /* The scrub owns transform; reveal owns scale/translate, so they compose. */
+  transform:
+    translate3d(0, calc(var(--parallax-y, 0px) + (var(--layer-progress, 0.5) - 0.5) * -18px), 0)
+    rotate(calc((var(--layer-progress, 0.5) - 0.5) * 2.8deg))
+    scale(calc(0.96 + var(--layer-progress, 0.5) * 0.06));
 }
 
 .project-info {
@@ -2788,6 +2800,18 @@ main {
     --gutter: clamp(22px, 4vw, 38px);
   }
 
+  /* A pinned card on a phone fights native scrolling; drop it entirely. */
+  .project-row {
+    min-height: 0;
+  }
+
+  .project-preview {
+    position: static;
+    height: auto;
+    transform: none;
+    will-change: auto;
+  }
+
   .site-header {
     height: 66px;
   }
@@ -3418,6 +3442,17 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Sticky is layout, not decoration, but a page that holds while scrolling
+     is exactly what this preference asks us not to do. */
+  .project-row {
+    min-height: 0 !important;
+  }
+
+  .project-preview {
+    position: static !important;
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {
