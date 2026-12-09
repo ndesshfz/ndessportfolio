@@ -8,6 +8,8 @@ type Layer = {
   node: HTMLElement;
   /** Vertical travel in px across the element's scroll lifetime. */
   speed: number;
+  /** Horizontal travel in px across the same lifetime, for opposing layers. */
+  speedX: number;
   /** Total rotation in degrees across the same lifetime. */
   rotate: number;
   /** Scale delta across the same lifetime (0.08 reads as 0.92 → 1.08). */
@@ -15,6 +17,9 @@ type Layer = {
   top: number;
   span: number;
   shift: number;
+  shiftX: number;
+  /** Last published 0..1 travel, so progress writes are gated like the rest. */
+  progress: number;
 };
 
 /** Distance from the top of the document, deliberately ignoring transforms. */
@@ -77,14 +82,17 @@ export function useSpatialMotion() {
         // section never inherits a half-faded object.
         heroSpan = Math.max(1, hero.offsetHeight * 0.85);
       }
-      layers = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]')).map((node) => ({
+      layers = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax], [data-parallax-x]')).map((node) => ({
         node,
         speed: Number(node.dataset.parallax) || 0,
+        speedX: Number(node.dataset.parallaxX) || 0,
         rotate: Number(node.dataset.parallaxRot) || 0,
         scale: Number(node.dataset.parallaxScale) || 0,
         top: documentTop(node),
         span: Math.max(1, node.offsetHeight),
         shift: Number.NaN,
+        shiftX: Number.NaN,
+        progress: Number.NaN,
       }));
     };
 
@@ -105,19 +113,35 @@ export function useSpatialMotion() {
       }
 
       for (const layer of layers) {
-        if (!layer.speed && !layer.rotate && !layer.scale) continue;
+        if (!layer.speed && !layer.speedX && !layer.rotate && !layer.scale) continue;
         // 0 as the element enters from below, 1 as it leaves above.
         const travel = clamp01((y + viewport - layer.top) / (viewport + layer.span));
         const t = travel * 2 - 1;
-        const shift = t * layer.speed;
-        if (Math.abs(shift - layer.shift) < 0.4) continue;
-        layer.shift = shift;
-        layer.node.style.setProperty('--parallax-y', `${shift.toFixed(2)}px`);
-        if (layer.rotate) {
-          layer.node.style.setProperty('--parallax-rot', `${(t * layer.rotate).toFixed(3)}deg`);
+
+        // Progress is published for every layer: CSS uses it to scrub sticky
+        // scenes, which need the raw travel rather than a px offset. Rotation
+        // and scale ride along with it, so an idle page still writes nothing.
+        if (Math.abs(travel - layer.progress) > 0.0004) {
+          layer.progress = travel;
+          layer.node.style.setProperty('--layer-progress', travel.toFixed(4));
+          if (layer.rotate) {
+            layer.node.style.setProperty('--parallax-rot', `${(t * layer.rotate).toFixed(3)}deg`);
+          }
+          if (layer.scale) {
+            layer.node.style.setProperty('--parallax-scale', `${(1 + t * layer.scale).toFixed(4)}`);
+          }
         }
-        if (layer.scale) {
-          layer.node.style.setProperty('--parallax-scale', `${(1 + t * layer.scale).toFixed(4)}`);
+
+        const shift = t * layer.speed;
+        if (Math.abs(shift - layer.shift) >= 0.4) {
+          layer.shift = shift;
+          layer.node.style.setProperty('--parallax-y', `${shift.toFixed(2)}px`);
+        }
+
+        const shiftX = t * layer.speedX;
+        if (layer.speedX && Math.abs(shiftX - layer.shiftX) >= 0.4) {
+          layer.shiftX = shiftX;
+          layer.node.style.setProperty('--parallax-x', `${shiftX.toFixed(2)}px`);
         }
       }
     };
