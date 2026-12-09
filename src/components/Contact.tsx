@@ -11,9 +11,12 @@ export default function Contact() {
   const onMove = (event: PointerEvent<HTMLAnchorElement>) => {
     if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.translate = `${(event.clientX - rect.left - rect.width / 2) * 0.08}px ${(event.clientY - rect.top - rect.height / 2) * 0.08}px`;
+    const dx = (event.clientX - rect.left - rect.width / 2) / rect.width;
+    const dy = (event.clientY - rect.top - rect.height / 2) / rect.height;
+    event.currentTarget.style.translate = `${dx * rect.width * 0.06}px ${dy * rect.height * 0.16}px`;
+    event.currentTarget.style.rotate = `${dx * 1.4}deg`;
   };
-  const onLeave = () => { if (cta.current) cta.current.style.translate = '0 0'; };
+  const onLeave = () => { if (cta.current) { cta.current.style.translate = '0 0'; cta.current.style.rotate = '0deg'; } };
   return <section className="contact section-frame" id="contact" aria-labelledby="contact-title">
     <FloatingText text="CREATE" className="float-create" duration={23} rotate={6} depth={9} />
     <div className="section-head" data-reveal><span className="eyebrow"><i>05</i> OPEN CHANNEL</span><span className="section-count">SOMETHING ON YOUR MIND?</span></div>

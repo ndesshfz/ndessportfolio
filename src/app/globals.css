@@ -646,6 +646,10 @@ main {
   height: 100%;
 }
 
+.shader-canvas[hidden] {
+  display: none;
+}
+
 .hero-grid {
   display: flex;
   justify-content: space-between;
@@ -2884,6 +2888,11 @@ main {
   .float-create {
     font-size: clamp(32px, 7vw, 62px);
   }
+
+  /* Fewer floating shapes on tablet; they stay as faint depth cues. */
+  .glyph {
+    opacity: 0.2;
+  }
 }
 
 @media (max-width: 640px) {
@@ -3304,6 +3313,11 @@ main {
   /* Small screens drop the decorative typography entirely: there is no
      reliably empty band left once the layout is a single column. */
   .float-text {
+    display: none;
+  }
+
+  /* The fixed glyphs have nowhere clear to sit on a narrow screen. */
+  .glyph {
     display: none;
   }
 
