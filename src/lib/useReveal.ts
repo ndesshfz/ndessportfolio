@@ -11,6 +11,7 @@ import { useEffect } from 'react';
  *   data-reveal="mask"     line-by-line mask reveal (needs .mask-line wrappers)
  *   data-reveal="hero-mask" clip-path curtain for the hero wordmark
  *   data-reveal="scale"    depth reveal for project previews
+ *   data-reveal="focus"    blur-to-focus settle for short copy
  *   data-float             decorative typography that fades in with its section
  *
  * Each target is unobserved once it fires, so scrolling back and forth never

@@ -9,17 +9,21 @@ type FloatingTextProps = {
   rotate?: number;
   /** Pointer parallax strength in pixels. */
   depth?: number;
+  /** Extra vertical travel in pixels across the scroll lifetime. */
+  drift?: number;
 };
 
 /**
- * Decorative ghost typography that drifts slowly and answers the pointer.
- * Purely presentational: hidden from assistive tech and never interactive.
+ * Decorative ghost typography that drifts slowly, answers the pointer and
+ * travels against the page on scroll. Purely presentational: hidden from
+ * assistive tech and never interactive.
  */
-export default function FloatingText({ text, className = '', duration = 20, rotate = -6, depth = 8 }: FloatingTextProps) {
+export default function FloatingText({ text, className = '', duration = 20, rotate = -6, depth = 8, drift }: FloatingTextProps) {
   return (
     <span
       aria-hidden="true"
       data-float
+      data-parallax={Math.round(drift ?? depth * 3)}
       className={`float-text ${className}`.trim()}
       style={
         {

@@ -23,7 +23,7 @@ export default function Experiments() {
         <span className="mask-line"><span>Small</span></span>
         <span className="mask-line" style={{ '--li': 1 } as CSSProperties}><span><em>worlds.</em></span></span>
       </h2>
-      <p data-reveal style={delay(280)}>Two tiny systems. Move a little,<br />see what changes.</p>
+      <p data-reveal="focus" style={delay(280)}>Two tiny systems. Move a little,<br />see what changes.</p>
     </div>
     <div className="experiment-grid">
       <article className="experiment-panel type-panel" aria-labelledby="type-title" data-reveal style={delay(120)}>

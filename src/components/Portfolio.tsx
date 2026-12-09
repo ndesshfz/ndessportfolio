@@ -3,6 +3,8 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { siteConfig } from '@/data/site-config';
 import { useReveal } from '@/lib/useReveal';
+import { useSpatialMotion } from '@/lib/useSpatialMotion';
+import ShaderArt from './ui/shader-art';
 import SpatialField from './SpatialField';
 import ProjectList from './ProjectList';
 import About from './About';
@@ -33,16 +35,28 @@ const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 export default function Portfolio() {
   useReveal();
+  useSpatialMotion();
   const cursor = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const node = cursor.current;
     if (!node) return;
+    node.style.transform = 'translate3d(-100px,-100px,0)';
     let raf = 0, x = -100, y = -100, tx = x, ty = y;
-    const move = (event: PointerEvent) => { tx = event.clientX; ty = event.clientY; };
-    const tick = () => { x += (tx - x) * 0.25; y += (ty - y) * 0.25; node.style.transform = `translate3d(${x}px,${y}px,0)`; raf = requestAnimationFrame(tick); };
-    addEventListener('pointermove', move, { passive: true }); raf = requestAnimationFrame(tick);
+    const tick = () => {
+      x += (tx - x) * 0.25;
+      y += (ty - y) * 0.25;
+      node.style.transform = `translate3d(${x}px,${y}px,0)`;
+      const settled = Math.abs(tx - x) < 0.4 && Math.abs(ty - y) < 0.4;
+      raf = settled ? 0 : requestAnimationFrame(tick);
+    };
+    const move = (event: PointerEvent) => {
+      tx = event.clientX;
+      ty = event.clientY;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    addEventListener('pointermove', move, { passive: true });
     return () => { removeEventListener('pointermove', move); cancelAnimationFrame(raf); };
   }, []);
 
@@ -52,11 +66,12 @@ export default function Portfolio() {
     <SpatialField />
     <main id="main">
       <section className="hero section-frame" id="index" aria-labelledby="hero-title" data-hero>
+        <ShaderArt className="hero-field" speed={0.45} intensity={0.34} scale={1.15} interactive={false} />
         <div className="hero-grid" data-reveal aria-hidden="true"><span>INDEX / 01</span><span>EXPERIMENTAL PRACTICE</span><span>INDONESIA</span></div>
         <div className="hero-title-wrap">
           <span className="eyebrow hero-eyebrow" data-reveal style={delay(70)}><i className="status-dot" /> DIGITAL CREATOR <span>/</span> DEVELOPER</span>
           <h1 id="hero-title" data-reveal="hero-mask" style={delay(150)}>ndess</h1>
-          <div className="hero-sculpture" aria-hidden="true"><span className="sculpture-loop loop-one" /><span className="sculpture-loop loop-two" /><span className="sculpture-ball" /><span className="sculpture-pin" /></div>
+          <div className="hero-sculpture" aria-hidden="true" data-parallax="22" data-parallax-rot="4"><span className="sculpture-loop loop-one" /><span className="sculpture-loop loop-two" /><span className="sculpture-ball" /><span className="sculpture-pin" /></div>
         </div>
         <div className="hero-lower">
           <h2 data-reveal style={delay(330)}>BUILDING DIGITAL EXPERIENCES.<br /><span>EXPLORING WHAT’S NEXT.</span></h2>
