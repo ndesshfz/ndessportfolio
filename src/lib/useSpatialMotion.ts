@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { hasChanged } from './motion-math.js';
 
 const clamp01 = (value: number) => (value < 0 ? 0 : value > 1 ? 1 : value);
 
@@ -20,6 +21,10 @@ type Layer = {
   shiftX: number;
   /** Last published 0..1 travel, so progress writes are gated like the rest. */
   progress: number;
+  /** `data-pin`: travel is measured across the sticky range, not the element. */
+  pin: boolean;
+  pinTop: number;
+  pinSpan: number;
 };
 
 /** Distance from the top of the document, deliberately ignoring transforms. */
@@ -82,46 +87,64 @@ export function useSpatialMotion() {
         // section never inherits a half-faded object.
         heroSpan = Math.max(1, hero.offsetHeight * 0.85);
       }
-      layers = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax], [data-parallax-x]')).map((node) => ({
-        node,
-        speed: Number(node.dataset.parallax) || 0,
-        speedX: Number(node.dataset.parallaxX) || 0,
-        rotate: Number(node.dataset.parallaxRot) || 0,
-        scale: Number(node.dataset.parallaxScale) || 0,
-        top: documentTop(node),
-        span: Math.max(1, node.offsetHeight),
-        shift: Number.NaN,
-        shiftX: Number.NaN,
-        progress: Number.NaN,
-      }));
+      layers = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax], [data-parallax-x], [data-pin]')).map((node) => {
+        const top = documentTop(node);
+        const span = Math.max(1, node.offsetHeight);
+        // A pinned scene travels only while it is stuck: the row scrolls, the
+        // preview does not. Measuring progress over the element's own height
+        // would dilute the scrub to a couple of percent.
+        const pin = node.hasAttribute('data-pin');
+        const row = pin ? (node.parentElement as HTMLElement | null) : null;
+        const pinSpan = row ? Math.max(1, row.offsetHeight - span) : 1;
+        return {
+          node,
+          speed: Number(node.dataset.parallax) || 0,
+          speedX: Number(node.dataset.parallaxX) || 0,
+          rotate: Number(node.dataset.parallaxRot) || 0,
+          scale: Number(node.dataset.parallaxScale) || 0,
+          top,
+          span,
+          shift: Number.NaN,
+          shiftX: Number.NaN,
+          progress: Number.NaN,
+          pin,
+          // The sticky offset the preview sits at, so progress 0 is the moment
+          // it becomes stuck rather than the moment it enters the viewport.
+          pinTop: top - (innerHeight || 1) * 0.14,
+          pinSpan,
+        };
+      });
     };
 
     const paint = () => {
       const viewport = innerHeight || 1;
       const y = scrollY;
       const progress = clamp01(y / maxScroll);
-      if (Math.abs(progress - wroteProgress) > 0.0004) {
+      if (hasChanged(wroteProgress, progress, 0.0004)) {
         style.setProperty('--scroll-progress', progress.toFixed(4));
         wroteProgress = progress;
       }
       if (reduce.matches) return;
 
       const exit = clamp01((y - heroTop) / heroSpan);
-      if (Math.abs(exit - wroteExit) > 0.001) {
+      if (hasChanged(wroteExit, exit, 0.001)) {
         style.setProperty('--hero-exit', exit.toFixed(4));
         wroteExit = exit;
       }
 
       for (const layer of layers) {
-        if (!layer.speed && !layer.speedX && !layer.rotate && !layer.scale) continue;
-        // 0 as the element enters from below, 1 as it leaves above.
-        const travel = clamp01((y + viewport - layer.top) / (viewport + layer.span));
+        if (!layer.speed && !layer.speedX && !layer.rotate && !layer.scale && !layer.pin) continue;
+        // 0 as the element enters from below, 1 as it leaves above. A pinned
+        // scene instead runs 0..1 across the range where it is stuck.
+        const travel = layer.pin
+          ? clamp01((y - layer.pinTop) / layer.pinSpan)
+          : clamp01((y + viewport - layer.top) / (viewport + layer.span));
         const t = travel * 2 - 1;
 
         // Progress is published for every layer: CSS uses it to scrub sticky
         // scenes, which need the raw travel rather than a px offset. Rotation
         // and scale ride along with it, so an idle page still writes nothing.
-        if (Math.abs(travel - layer.progress) > 0.0004) {
+        if (hasChanged(layer.progress, travel, 0.0004)) {
           layer.progress = travel;
           layer.node.style.setProperty('--layer-progress', travel.toFixed(4));
           if (layer.rotate) {
@@ -133,13 +156,13 @@ export function useSpatialMotion() {
         }
 
         const shift = t * layer.speed;
-        if (Math.abs(shift - layer.shift) >= 0.4) {
+        if (hasChanged(layer.shift, shift, 0.4)) {
           layer.shift = shift;
           layer.node.style.setProperty('--parallax-y', `${shift.toFixed(2)}px`);
         }
 
         const shiftX = t * layer.speedX;
-        if (layer.speedX && Math.abs(shiftX - layer.shiftX) >= 0.4) {
+        if (layer.speedX && hasChanged(layer.shiftX, shiftX, 0.4)) {
           layer.shiftX = shiftX;
           layer.node.style.setProperty('--parallax-x', `${shiftX.toFixed(2)}px`);
         }
@@ -155,7 +178,7 @@ export function useSpatialMotion() {
         currentX = targetX;
         currentY = targetY;
       }
-      if (Math.abs(currentX - wroteX) > 0.0005 || Math.abs(currentY - wroteY) > 0.0005) {
+      if (hasChanged(wroteX, currentX, 0.0005) || hasChanged(wroteY, currentY, 0.0005)) {
         style.setProperty('--smooth-x', currentX.toFixed(4));
         style.setProperty('--smooth-y', currentY.toFixed(4));
         wroteX = currentX;
@@ -208,7 +231,11 @@ export function useSpatialMotion() {
         wroteY = 0;
         for (const layer of layers) {
           layer.shift = Number.NaN;
+          layer.shiftX = Number.NaN;
+          layer.progress = Number.NaN;
           layer.node.style.setProperty('--parallax-y', '0px');
+          layer.node.style.setProperty('--parallax-x', '0px');
+          layer.node.style.setProperty('--layer-progress', '0.5');
           if (layer.rotate) layer.node.style.setProperty('--parallax-rot', '0deg');
           if (layer.scale) layer.node.style.setProperty('--parallax-scale', '1');
         }

@@ -584,6 +584,9 @@ main {
   flex-direction: column;
   justify-content: space-between;
   isolation: isolate;
+  /* The decorative ring bleeds past the right edge on purpose; clip it here so
+     the document itself never becomes wider than the viewport. */
+  overflow: hidden;
 }
 
 .hero::before {
@@ -877,6 +880,16 @@ main {
   padding-bottom: 130px;
 }
 
+/* Decorative layers bleed past the gutter on purpose; clip the sections that
+   hold them so the document never grows wider than the viewport. `.work` is
+   deliberately absent: any overflow other than `visible` on an ancestor makes
+   that ancestor the sticky container and disables the pinned preview. */
+.about,
+.experiments,
+.contact {
+  overflow: hidden;
+}
+
 /* Soft washes rather than hard panels: each one fades to transparent at its
    own edges, so the fixed atmosphere reads continuously through the page. */
 .work {
@@ -1001,16 +1014,17 @@ main {
   position: sticky;
   top: 14svh;
   height: clamp(220px, 28vw, 380px);
-  will-change: transform;
-  /* The scrub owns transform; reveal owns scale/translate, so they compose. */
+  /* The scrub owns transform; reveal owns scale/translate, so they compose.
+     Progress is measured across the pin, so this is the full visual range. */
   transform:
     translate3d(0, calc(var(--parallax-y, 0px) + (var(--layer-progress, 0.5) - 0.5) * -18px), 0)
-    rotate(calc((var(--layer-progress, 0.5) - 0.5) * 2.8deg))
-    scale(calc(0.96 + var(--layer-progress, 0.5) * 0.06));
+    rotate(calc((var(--layer-progress, 0.5) - 0.5) * 3.2deg))
+    scale(calc(0.94 + var(--layer-progress, 0.5) * 0.1));
 }
 
 .project-info {
   padding-top: 10px;
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -1701,6 +1715,14 @@ main {
 
 .about-copy p {
   margin: 0 0 18px;
+}
+
+.about-lead {
+  transform: translate3d(var(--parallax-x, 0px), 0, 0);
+}
+
+.section-title-line p[data-parallax-x] {
+  transform: translate3d(var(--parallax-x, 0px), 0, 0);
 }
 
 .about-copy .about-lead {
@@ -2770,10 +2792,11 @@ main {
 }
 
 .float-work {
-  /* Sits behind the project list, in the band the rows leave empty. */
-  top: 46%;
-  left: 1%;
-  font-size: clamp(40px, 6vw, 108px);
+  /* The section's top padding band, above the label — the same clear strip
+     .float-create uses, so it never crosses project titles. */
+  top: 2%;
+  right: 1%;
+  font-size: clamp(36px, 5vw, 92px);
 }
 
 .float-create {
@@ -2819,7 +2842,6 @@ main {
     position: static;
     height: auto;
     transform: none;
-    will-change: auto;
   }
 
   .site-header {

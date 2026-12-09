@@ -18,8 +18,8 @@ export default function ProjectList() {
     <div className="projects-list">
       {projects.map((project) => <button type="button" className="project-row" key={project.number} onPointerMove={magnet} onPointerLeave={resetMagnet} onClick={() => setSelected(project)}>
         <span className="sr-only">View project details: </span>
-        <div className="project-preview" data-reveal="scale" data-parallax="26" data-parallax-scale="0.045" data-parallax-rot="1.4"><ProjectStudy project={project} /></div>
-        <div className="project-info" data-reveal><div className="project-meta"><span>{project.number} / {project.category}</span><span>{project.year}</span></div>
+        <div className="project-preview" data-reveal="scale" data-pin data-parallax="26"><ProjectStudy project={project} /></div>
+        <div className="project-info" data-reveal data-parallax="-14"><div className="project-meta"><span>{project.number} / {project.category}</span><span>{project.year}</span></div>
           <h3>{project.name}<span className="project-arrow">↗</span></h3><p>{project.description}</p>
           <div className="project-bottom"><span>{project.technologies.join('  ·  ')}</span><span className="view-project">EXPLORE PROJECT <i>↗</i></span></div>
         </div>
