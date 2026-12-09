@@ -20,7 +20,7 @@ export default function Contact() {
   return <section className="contact section-frame" id="contact" aria-labelledby="contact-title">
     <FloatingText text="CREATE" className="float-create" duration={23} rotate={6} depth={9} />
     <div className="section-head" data-reveal><span className="eyebrow"><i>05</i> OPEN CHANNEL</span><span className="section-count">SOMETHING ON YOUR MIND?</span></div>
-    <div className="contact-object" aria-hidden="true" data-parallax="18"><span /><i /></div>
+    <div className="contact-object" aria-hidden="true" data-parallax="18" data-parallax-x="-10"><span /><i /></div>
     <h2 id="contact-title" data-reveal="mask">
       <span className="mask-line"><span>HAVE AN IDEA?</span></span>
       <span className="mask-line" style={{ '--li': 1 } as CSSProperties}><span><em>LET’S BUILD</em></span></span>

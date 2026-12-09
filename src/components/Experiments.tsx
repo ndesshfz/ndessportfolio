@@ -23,15 +23,15 @@ export default function Experiments() {
         <span className="mask-line"><span>Small</span></span>
         <span className="mask-line" style={{ '--li': 1 } as CSSProperties}><span><em>worlds.</em></span></span>
       </h2>
-      <p data-reveal="focus" style={delay(280)}>Two tiny systems. Move a little,<br />see what changes.</p>
+      <p data-reveal="focus" data-parallax-x="-12" style={delay(280)}>Two tiny systems. Move a little,<br />see what changes.</p>
     </div>
     <div className="experiment-grid">
-      <article className="experiment-panel type-panel" aria-labelledby="type-title" data-reveal style={delay(120)}>
+      <article className="experiment-panel type-panel" aria-labelledby="type-title" data-reveal data-parallax="18" style={delay(120)}>
         <div className="experiment-top"><span className="mono-label">STUDY 001 / VARIABLE TYPE</span><span className="experiment-state"><i /> INTERACTIVE</span></div>
         <div className="type-playfield"><span className="type-ghost">MOVE</span><h3 id="type-title" style={{ transform: `scale(${0.82 + typeScale / 260})`, letterSpacing: `${-0.06 + typeScale / 2500}em` }}>MOVE<br />THROUGH<br />TYPE<span>.</span></h3><span className="type-coord">X 0{Math.round(typeScale)} / Y 0{100 - typeScale}</span></div>
         <label className="range-control"><span>LETTER TENSION</span><input type="range" min="0" max="100" value={typeScale} onChange={(event) => setTypeScale(Number(event.target.value))} aria-label="Adjust letter tension" /><span>{String(typeScale).padStart(3, '0')}</span></label>
       </article>
-      <article className="experiment-panel color-panel" aria-labelledby="color-title" data-tone={colorIndex} style={{ '--study-accent': palette[colorIndex].value, '--d': '220ms' } as CSSProperties} data-reveal>
+      <article className="experiment-panel color-panel" aria-labelledby="color-title" data-parallax="24" data-tone={colorIndex} style={{ '--study-accent': palette[colorIndex].value, '--d': '220ms' } as CSSProperties} data-reveal>
         <div className="experiment-top"><span className="mono-label">STUDY 002 / COLOR FIELD</span><span className="experiment-state"><i /> INTERACTIVE</span></div>
         <button className="color-field" type="button" onClick={() => setColorIndex((colorIndex + 1) % palette.length)}>
           <span className="sr-only">Explore the next color state. </span>

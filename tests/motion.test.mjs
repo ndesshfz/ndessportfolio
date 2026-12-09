@@ -56,3 +56,25 @@ test('the preview declares its parallax inputs', () => {
     assert.match(source, /data-parallax-scale="0\.045"/);
     assert.match(source, /data-parallax-rot="1\.4"/);
 });
+
+const portfolio = () => read('src/components/Portfolio.tsx');
+const about = () => read('src/components/About.tsx');
+const experiments = () => read('src/components/Experiments.tsx');
+const contact = () => read('src/components/Contact.tsx');
+
+test('the hero sculpture travels further than the old 22px', () => {
+    assert.match(portfolio(), /data-parallax="44"/);
+    assert.match(portfolio(), /data-parallax-rot="7"/);
+});
+
+test('every content section carries an opposing layer', () => {
+    for (const source of [about(), experiments(), contact()]) {
+        assert.match(source, /data-parallax-x="-\d+"/);
+    }
+});
+
+test('the fixed atmosphere responds more deeply', () => {
+    const styles = css();
+    assert.match(styles, /\.glyph-ring[^}]*var\(--smooth-x\) \* 13px/);
+    assert.match(styles, /\.orbital-system[^}]*var\(--smooth-x\) \* -11px/);
+});

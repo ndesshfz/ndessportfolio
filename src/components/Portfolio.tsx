@@ -71,7 +71,7 @@ export default function Portfolio() {
         <div className="hero-title-wrap">
           <span className="eyebrow hero-eyebrow" data-reveal style={delay(70)}><i className="status-dot" /> DIGITAL CREATOR <span>/</span> DEVELOPER</span>
           <h1 id="hero-title" data-reveal="hero-mask" style={delay(150)}>ndess</h1>
-          <div className="hero-sculpture" aria-hidden="true" data-parallax="22" data-parallax-rot="4"><span className="sculpture-loop loop-one" /><span className="sculpture-loop loop-two" /><span className="sculpture-ball" /><span className="sculpture-pin" /></div>
+          <div className="hero-sculpture" aria-hidden="true" data-parallax="44" data-parallax-rot="7"><span className="sculpture-loop loop-one" /><span className="sculpture-loop loop-two" /><span className="sculpture-ball" /><span className="sculpture-pin" /></div>
         </div>
         <div className="hero-lower">
           <h2 data-reveal style={delay(330)}>BUILDING DIGITAL EXPERIENCES.<br /><span>EXPLORING WHAT’S NEXT.</span></h2>
@@ -95,6 +95,7 @@ export default function Portfolio() {
           </h2>
           <p data-reveal style={delay(280)}>Digital products, interface ideas,<br />and the spaces between them.</p>
         </div>
+        <FloatingText text="WORK" className="float-work" duration={31} rotate={4} depth={6} />
         <ProjectList />
         <div className="work-end"><span>FOUR PROJECTS / SELECTED</span><span>SCROLL TO CONTINUE ↓</span></div>
       </section>

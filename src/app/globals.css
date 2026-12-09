@@ -425,7 +425,7 @@ main {
   top: 15%;
   border-radius: 50%;
   border-color: var(--line-strong);
-  transform: translate3d(calc(var(--smooth-x) * 9px), calc(var(--scroll-progress) * -80px), 0) rotate(calc(var(--scroll-progress) * 40deg));
+  transform: translate3d(calc(var(--smooth-x) * 13px), calc(var(--scroll-progress) * -80px), 0) rotate(calc(var(--scroll-progress) * 40deg));
 }
 
 .glyph-square {
@@ -433,7 +433,7 @@ main {
   aspect-ratio: 1;
   right: 6%;
   top: 54%;
-  transform: translate3d(calc(var(--smooth-x) * -12px), calc(var(--scroll-progress) * -130px), 0) rotate(calc(14deg + var(--scroll-progress) * 30deg));
+  transform: translate3d(calc(var(--smooth-x) * -17px), calc(var(--scroll-progress) * -130px), 0) rotate(calc(14deg + var(--scroll-progress) * 30deg));
 }
 
 .glyph-diamond {
@@ -497,7 +497,7 @@ main {
   right: 11%;
   width: min(24vw, 320px);
   aspect-ratio: 1;
-  transform: translate(calc(var(--smooth-x) * -8px), calc(var(--smooth-y) * -5px - var(--scroll-progress) * 70px));
+  transform: translate(calc(var(--smooth-x) * -11px), calc(var(--smooth-y) * -5px - var(--scroll-progress) * 70px));
   rotate: calc(var(--scroll-progress) * 16deg);
   opacity: calc(0.24 - var(--scroll-progress) * 0.08);
 }
@@ -716,7 +716,7 @@ main {
   right: 12%;
   top: 28%;
   z-index: 1;
-  transform: translate(calc(var(--smooth-x) * -13px), calc(var(--smooth-y) * -8px + var(--parallax-y, 0px))) rotate(var(--parallax-rot, 0deg));
+  transform: translate(calc(var(--smooth-x) * -13px + var(--parallax-x, 0px)), calc(var(--smooth-y) * -8px + var(--parallax-y, 0px))) rotate(var(--parallax-rot, 0deg));
   animation: sculpture-float 8s ease-in-out infinite;
 }
 
@@ -1727,7 +1727,7 @@ main {
   place-items: center;
   color: var(--stone);
   font: 7px var(--mono);
-  transform: rotate(-25deg);
+  transform: translate3d(calc(var(--smooth-x) * 5px), var(--parallax-y, 0px), 0) rotate(-25deg);
 }
 
 .about-signature {
@@ -1804,6 +1804,7 @@ main {
   background: linear-gradient(160deg, var(--blue-700), var(--blue-850));
   display: flex;
   flex-direction: column;
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
   transition: border-color 0.3s, box-shadow 0.3s;
 }
 
@@ -2142,7 +2143,7 @@ main {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  transform: translate(calc(var(--smooth-x) * -8px), calc(var(--smooth-y) * -4px + var(--parallax-y, 0px)));
+  transform: translate(calc(var(--smooth-x) * -8px + var(--parallax-x, 0px)), calc(var(--smooth-y) * -4px + var(--parallax-y, 0px)));
   animation: object-orbit 25s linear infinite;
 }
 
@@ -2724,7 +2725,7 @@ main {
   -webkit-text-stroke: 1px var(--stone-line-strong);
   --float-op: 0.14;
   opacity: var(--float-op);
-  translate: calc(var(--smooth-x, 0) * var(--float-depth, 8px)) calc(var(--smooth-y, 0) * var(--float-depth, 8px) + var(--parallax-y, 0px));
+  translate: calc(var(--smooth-x, 0) * var(--float-depth, 8px) + var(--parallax-x, 0px)) calc(var(--smooth-y, 0) * var(--float-depth, 8px) + var(--parallax-y, 0px));
   animation: float-drift var(--float-dur, 20s) ease-in-out infinite;
 }
 
@@ -2764,6 +2765,13 @@ main {
 .float-experiment {
   top: 200px;
   right: 2%;
+}
+
+.float-work {
+  /* Sits behind the project list, in the band the rows leave empty. */
+  top: 46%;
+  left: 1%;
+  font-size: clamp(40px, 6vw, 108px);
 }
 
 .float-create {
