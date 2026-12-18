@@ -1,0 +1,38 @@
+/* SelyuxSMP only: the real screenshot as a taped photo print. It keeps its own
+   proportions everywhere, so nothing is ever cropped. */
+.project-study.study-photo.photo-selyux {
+  height: auto;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 10px 6px;
+  background: #FBF8F0;
+  border: 1px solid rgba(3, 32, 61, 0.14);
+  box-shadow: none;
+}
+
+.project-study.photo-selyux::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -9px;
+  left: 12%;
+  width: 72px;
+  height: 20px;
+  rotate: -5deg;
+  background: rgba(99, 156, 197, 0.55);
+}
+
+.photo-selyux .study-shot { display: block; width: auto; height: auto; max-width: 100%; object-fit: contain; }
+.photo-selyux .photo-caption { margin-top: 6px; font: 9px var(--mono); letter-spacing: 0.12em; color: #03203D; }
+
+/* Desktop rail: on short screens the print shrinks and the paper shows around it. */
+@media (min-width: 901px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .reveal-enabled .is-featured .project-study.photo-selyux { height: auto; }
+  .reveal-enabled .is-featured .photo-selyux .study-shot { max-height: calc(100vh - 400px); }
+}
+
+.hero-preview .project-study.photo-selyux { zoom: 1; height: auto; padding: 0; border: 0; }
+.hero-preview .photo-selyux::before,
+.hero-preview .photo-selyux .photo-caption { display: none; }

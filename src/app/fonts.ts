@@ -1,19 +1,21 @@
 import {
   Big_Shoulders,
   Bricolage_Grotesque,
+  Caveat,
   Instrument_Sans,
   Instrument_Serif,
   Space_Mono,
 } from 'next/font/google';
 
 /**
- * ndess type system — five faces, five jobs.
+ * ndess type system — six faces, six jobs.
  *
  * display   Bricolage Grotesque   the voice: wordmark, hero, project names
  * structure Big Shoulders         the frame: condensed titles, numerals, studies
  * serif     Instrument Serif      the emotion: statements, emphasis, italics
  * sans      Instrument Sans       the information: body copy, descriptions
  * mono      Space Mono            the instrumentation: labels, metadata, nav
+ * hand      Caveat                the margin notes
  *
  * All faces are self-hosted by next/font, preloaded, and given metric-matched
  * fallbacks so swapping never shifts layout.
@@ -61,10 +63,18 @@ export const monoFont = Space_Mono({
   variable: '--font-mono',
 });
 
+export const handFont = Caveat({
+  subsets: ['latin'],
+  weight: 'variable',
+  display: 'swap',
+  variable: '--font-hand',
+});
+
 export const fontVariables = [
   displayFont.variable,
   condensedFont.variable,
   serifFont.variable,
   sansFont.variable,
   monoFont.variable,
+  handFont.variable,
 ].join(' ');

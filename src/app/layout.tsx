@@ -3,17 +3,17 @@ import { fontVariables } from './fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'ndess — digital creator / developer',
-  description: 'An independent developer exploring the intersection of technology, design, and creative experimentation.',
+  title: 'ndess — Full-Stack Developer',
+  description: 'I build digital experiences by combining thoughtful interfaces, reliable systems, and creative engineering.',
   applicationName: 'ndess',
   openGraph: {
-    title: 'ndess — digital creator / developer',
-    description: 'Building digital experiences. Exploring what’s next.',
+    title: 'ndess — Full-Stack Developer',
+    description: 'Building digital experiences, from front to back.',
     type: 'website',
   },
 };
 
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#03203D', colorScheme: 'dark' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#F3EEE3', colorScheme: 'light' };
 
 /**
  * Runs before the body paints so scroll-reveal targets start hidden instead of

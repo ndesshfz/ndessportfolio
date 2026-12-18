@@ -1,0 +1,77 @@
+/* Interface studies for SONORA, NOTCHLY and LyricFlow. Every selector is scoped
+   to those three; sizes use container units so one drawing fits the hero
+   clipping, the archive cards and the dialog. */
+.pv { position: absolute; inset: 0; container-type: size; overflow: hidden; }
+
+.project-study.study-sonora .study-topline,
+.project-study.study-notchly .study-topline,
+.project-study.study-lyricflow .study-topline { font-size: 8px; gap: 8px; }
+.project-study.study-sonora .study-topline > span:first-child,
+.project-study.study-notchly .study-topline > span:first-child,
+.project-study.study-lyricflow .study-topline > span:first-child { display: none; }
+.project-study.study-sonora .study-topline,
+.project-study.study-notchly .study-topline,
+.project-study.study-lyricflow .study-topline { justify-content: flex-end; white-space: nowrap; }
+.hero-preview .project-study.study-lyricflow .study-topline { display: flex; font-size: 15px; }
+.hero-preview .ly-float { top: 22cqh; }
+
+/* ---------- SONORA: frosted glass, serif, soft light ---------- */
+.project-study.study-sonora { background: linear-gradient(150deg, #FBF6EE, #E6D2B6 48%, #B99573); }
+.project-study.study-sonora .study-topline { color: #3B2A1E; }
+.so-wash { position: absolute; border-radius: 50%; }
+.so-wash-a { width: 62cqw; aspect-ratio: 1; left: -14cqw; bottom: -30cqw; background: #8A6648; opacity: 0.42; }
+.so-wash-b { width: 26cqw; aspect-ratio: 1; right: 6cqw; top: 8cqh; background: #FFFDF8; opacity: 0.85; }
+.so-player { position: absolute; left: 50%; top: 47%; translate: -50% -50%; width: min(78cqw, 138cqh); display: grid; grid-template-columns: 40% 1fr; gap: 4%; padding: 3.5%; border-radius: 6cqmin; background: rgba(251, 248, 240, 0.58); border: 1px solid rgba(255, 255, 255, 0.75); box-shadow: 0 20px 40px -12px rgba(59, 42, 30, 0.55); backdrop-filter: blur(12px); color: #3B2A1E; container-type: inline-size; }
+.so-art { aspect-ratio: 1; align-self: center; border-radius: 4cqw; overflow: hidden; box-shadow: 0 6px 14px -6px rgba(59, 42, 30, 0.7); }
+.so-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.so-body { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.so-body small { font: 2.8cqw var(--mono); letter-spacing: 0.14em; text-transform: uppercase; }
+.so-body b { font: italic 400 8cqw/1.05 var(--serif); }
+.so-artist { font: 3.8cqw var(--sans); }
+.so-progress { height: 3px; margin: 3.5cqw 0; background: rgba(59, 42, 30, 0.22); border-radius: 3px; }
+.so-progress i { display: block; height: 100%; width: 38%; background: #3B2A1E; border-radius: 3px; }
+.so-controls { display: flex; justify-content: center; align-items: center; gap: 7cqw; height: 5cqw; }
+.so-prev, .so-next { width: 4.5cqw; height: 4cqw; background: #3B2A1E; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.so-prev { scale: -1 1; }
+.so-pause { width: 3.6cqw; height: 5cqw; border-inline: 1.3cqw solid #3B2A1E; }
+.so-word { position: absolute; right: 11cqw; bottom: 2cqh; font: italic 400 13cqh/1 var(--serif); color: #4A3424; }
+
+/* ---------- NOTCHLY: crisp, light, one black shape ---------- */
+.project-study.study-notchly { background: #C9DDEC; }
+.project-study.study-notchly .study-topline { top: auto; bottom: 9px; right: 36px; color: #03203D; }
+.no-screen { position: absolute; inset: 8cqh 6cqw 17cqh; border: 6px solid #03203D; border-radius: 14px; background: linear-gradient(160deg, #F3EEE3 0 52%, #639CC5 52% 100%); box-shadow: 0 18px 30px -14px rgba(3, 32, 61, 0.6); container-type: size; }
+.no-island { position: absolute; top: 0; left: 50%; translate: -50% 0; width: 62cqw; height: 52cqh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6cqh; background: #000; border-radius: 0 0 9cqh 9cqh; animation: no-grow 8s ease-in-out infinite; }
+.no-eyes { display: flex; gap: 7cqw; }
+.no-eye { width: 17cqh; aspect-ratio: 1; border-radius: 50%; background: #FBF8F0; display: grid; place-items: center; animation: no-blink 5s ease-in-out infinite; }
+.no-eye i { width: 46%; aspect-ratio: 1; border-radius: 50%; background: #03203D; animation: no-look 8s ease-in-out infinite; }
+.no-tiles { display: flex; gap: 3cqw; }
+.no-tiles i { width: 12cqw; height: 9cqh; border-radius: 3cqh; background: #16324C; }
+.no-tiles i:nth-child(2) { background: #639CC5; }
+.no-tiles i:nth-child(3) { background: #EB2F33; }
+.no-word { position: absolute; left: 4cqw; bottom: 4cqh; font: 800 17cqh/1 var(--display); letter-spacing: -0.05em; color: #03203D; }
+.no-word em { color: #F3EEE3; font-style: normal; }
+@keyframes no-grow { 0%, 100% { width: 62cqw; } 45%, 60% { width: 70cqw; } }
+@keyframes no-blink { 0%, 93%, 100% { scale: 1 1; } 96% { scale: 1 0.1; } }
+@keyframes no-look { 0%, 30%, 100% { translate: 0 0; } 40%, 55% { translate: 45% 10%; } 70%, 85% { translate: -45% 10%; } }
+
+/* ---------- LyricFlow: deep navy, scarlet, editorial lyrics ---------- */
+.project-study.study-lyricflow { background: radial-gradient(ellipse at 78% 20%, rgba(235, 47, 51, 0.42), transparent 55%), linear-gradient(200deg, #0A2E4D, #02172B 70%); }
+.ly-float { position: absolute; left: 8cqw; right: 6cqw; top: 17cqh; display: flex; flex-direction: column; gap: 2cqh; color: #F4F7FA; }
+.ly-float > span { font: italic 400 min(4cqw, 8cqh) var(--serif); color: #8FB0C7; }
+.ly-float strong { font: 700 min(7.4cqw, 13cqh)/0.98 var(--display); letter-spacing: -0.04em; animation: ly-drift 7s ease-in-out infinite alternate; }
+.ly-float em { color: #EB2F33; }
+.ly-player { position: absolute; left: 8cqw; right: 12cqw; bottom: 7cqh; height: 17cqh; display: flex; align-items: center; gap: 2.5cqw; padding: 0 2.5cqw; border-radius: 3cqh; background: rgba(243, 238, 227, 0.1); border: 1px solid rgba(243, 238, 227, 0.2); color: #F4F7FA; }
+.ly-art { flex: none; width: 11cqh; height: 11cqh; aspect-ratio: 1; border-radius: 2cqh; object-fit: cover; display: block; }
+.ly-track { display: flex; flex-direction: column; flex: none; }
+.ly-track b { font: 600 min(3cqw, 5.5cqh) var(--sans); }
+.ly-track small { font: min(2.3cqw, 4cqh) var(--mono); color: #8FB0C7; }
+.ly-line { flex: 1; height: 2px; background: rgba(243, 238, 227, 0.25); }
+.ly-line i { display: block; height: 100%; width: 56%; background: #EB2F33; }
+.ly-play { flex: none; width: 5cqh; height: 6cqh; background: #F4F7FA; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.ly-stamp { position: absolute; right: 5cqw; top: 46cqh; rotate: -8deg; padding: 1cqh 2cqw; border: 2px dashed #F3EEE3; background: #02172B; color: #F3EEE3; font: 700 min(3cqw, 6cqh) var(--mono); letter-spacing: 0.16em; text-transform: uppercase; }
+.hero-preview .ly-stamp { font-size: 10cqh; }
+@keyframes ly-drift { from { translate: 0 0; } to { translate: 1.5cqw -1.5cqh; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv * { animation: none !important; }
+}

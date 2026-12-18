@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 
 const links = [
-  ['INDEX', 'index'], ['WORK', 'work'], ['ABOUT', 'about'], ['EXPERIMENTS', 'experiments'], ['CONTACT', 'contact'],
+  ['COVER', 'index'], ['ABOUT', 'about'], ['STACK', 'expertise'], ['WORK', 'work'], ['LAB', 'experiments'], ['JOURNEY', 'journey'], ['CONTACT', 'contact'],
 ];
 
 export default function Navigation() {
@@ -22,7 +22,7 @@ export default function Navigation() {
 
   return <header className="site-header">
     <a className="brand" href="#index" aria-label="ndess home">ndess<span className="brand-period">.</span></a>
-    <span className="header-coordinate">DIGITAL CREATOR <i>/</i> DEVELOPER</span>
+    <span className="header-coordinate">FULL-STACK <i>/</i> DEVELOPER</span>
     <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}>
       <span>{open ? 'CLOSE' : 'MENU'}</span><span className="menu-glyph" aria-hidden="true">{open ? '−' : '+'}</span>
     </button>

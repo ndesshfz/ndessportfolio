@@ -25,22 +25,7 @@ test('reduced motion skips parallax writes', () => {
 
 const list = () => read('src/components/ProjectList.tsx');
 
-test('the work preview is sticky with room to travel', () => {
-    const styles = css();
-    assert.match(styles, /\.project-preview\s*\{[^}]*position:\s*sticky/);
-    assert.match(styles, /\.project-preview\s*\{[^}]*height:\s*clamp/);
-    assert.match(styles, /\.project-row\s*\{[^}]*align-items:\s*start/);
-});
 
-test('the preview scrub owns transform only', () => {
-    const styles = css();
-    // The standalone rule, not `.project-row:nth-child(even) .project-preview`.
-    const block = (styles.match(/\n\.project-preview \{[^}]*\}/) || [''])[0];
-    assert.match(block, /var\(--layer-progress/);
-    assert.ok(!/filter:|box-shadow:/.test(block), 'scrub must not animate paint properties');
-    // Reveal animates scale/translate, so the scrub must not also use them.
-    assert.ok(!/^\s*(scale|translate):/m.test(block), 'scrub must not set scale/translate');
-});
 
 test('mobile and reduced motion unstick the preview', () => {
     const styles = css();
@@ -50,21 +35,12 @@ test('mobile and reduced motion unstick the preview', () => {
     assert.match(reduced, /\.project-preview\s*\{[^}]*position:\s*static\s*!important/);
 });
 
-test('the preview declares its parallax inputs', () => {
-    const source = list();
-    assert.match(source, /data-parallax="26"/);
-    assert.match(source, /data-pin/);
-});
 
 const portfolio = () => read('src/components/Portfolio.tsx');
 const about = () => read('src/components/About.tsx');
 const experiments = () => read('src/components/Experiments.tsx');
 const contact = () => read('src/components/Contact.tsx');
 
-test('the hero sculpture travels further than the old 22px', () => {
-    assert.match(portfolio(), /data-parallax="44"/);
-    assert.match(portfolio(), /data-parallax-rot="7"/);
-});
 
 test('every content section carries an opposing layer', () => {
     for (const source of [about(), experiments(), contact()]) {
@@ -116,31 +92,12 @@ test('the hook gates every write through the helper, never with a bare NaN compa
     assert.ok(!/Math\.abs\([^)]*-\s*(wrote|layer\.)/.test(source), 'write gates must use hasChanged, not Math.abs against a NaN sentinel');
 });
 
-test('the preview scrub is wide enough to read across the pin', () => {
-    const styles = css();
-    const block = (styles.match(/\n\.project-preview \{[^}]*\}/) || [''])[0];
-    // A ~10% scale swing over the pin, not the ~1% a diluted travel produced.
-    assert.match(block, /scale\(calc\(0\.94 \+ var\(--layer-progress[^)]*\) \* 0\.1\)\)/);
-    assert.match(block, /rotate\(calc\(\(var\(--layer-progress[^)]*\) - 0\.5\) \* 3\.2deg\)\)/);
-});
 
-test('the pinned scene is declared as pinned, not with unused scrub attributes', () => {
-    const source = list();
-    assert.match(source, /data-pin/);
-    assert.ok(!/data-parallax-scale/.test(source), 'the preview must not declare a scale nobody reads');
-    assert.ok(!/data-parallax-rot/.test(source), 'the preview must not declare a rotation nobody reads');
-});
 
-test('the info panel moves against the preview', () => {
-    assert.match(list(), /className="project-info"[^>]*data-parallax="-14"/);
-    const styles = css();
-    const block = (styles.match(/\n\.project-info \{[^}]*\}/) || [''])[0];
-    assert.match(block, /var\(--parallax-y/);
-});
 
 test('every data-parallax-x attribute has a CSS consumer', () => {
     const styles = css();
-    assert.match(styles, /\.about-lead \{[^}]*var\(--parallax-x/);
+    assert.match(styles, /\.clip-a \{[^}]*var\(--parallax-x/);
     assert.match(styles, /\.section-title-line p\[data-parallax-x\][^{]*\{[^}]*var\(--parallax-x/);
 });
 
@@ -173,5 +130,21 @@ test('the sections that hold bleeding decor clip themselves', () => {
     const styles = css();
     const blocks = [...styles.matchAll(/\n\.about,\n\.experiments,\n\.contact \{[^}]*\}/g)].map((m) => m[0]);
     assert.ok(blocks.length > 0, 'the shared section rule is missing');
-    assert.ok(blocks.some((b) => /overflow:\s*hidden/.test(b)), '.about/.experiments/.contact must clip their decorative bleed');
+    assert.ok(blocks.some((b) => /overflow:\s*clip/.test(b)), '.about/.experiments/.contact must clip their decorative bleed');
+});
+
+test('the project rail is sticky only with JS, motion allowed and a large screen', () => {
+    assert.match(list(), /data-rail/);
+    assert.match(hook(), /data-rail/);
+    const styles = css();
+    assert.match(styles, /@media \(min-width: 901px\) and \(min-height: 640px\) and \(prefers-reduced-motion: no-preference\)/);
+    assert.match(styles, /\.reveal-enabled \.rail-view \{[^}]*position: sticky;[^}]*overflow: clip/);
+    assert.match(styles, /\.reveal-enabled \.rail-track \{[^}]*var\(--layer-progress/);
+});
+
+test('every technology on the logo layer has a logo', () => {
+    const logos = read('src/data/tech-logos.ts');
+    const flights = [...read('src/components/TechLayer.tsx').matchAll(/\['([a-z0-9]+)', '(?:horizontal|vertical|diagonal|curve)'/g)];
+    assert.ok(flights.length >= 10);
+    for (const [, id] of flights) assert.ok(logos.includes(`id: '${id}'`), id);
 });

@@ -4,7 +4,11 @@ import { useEffect, useRef, type CSSProperties } from 'react';
 import { siteConfig } from '@/data/site-config';
 import { useReveal } from '@/lib/useReveal';
 import { useSpatialMotion } from '@/lib/useSpatialMotion';
-import ShaderArt from './ui/shader-art';
+import TechLayer from './TechLayer';
+import Expertise from './Expertise';
+import Journey from './Journey';
+import ProjectStudy from './ProjectStudy';
+import { projects } from '@/data/projects';
 import SpatialField from './SpatialField';
 import ProjectList from './ProjectList';
 import About from './About';
@@ -15,21 +19,11 @@ import Marquee from './Marquee';
 import FloatingText from './FloatingText';
 
 const roles = [
-  { label: 'UI/UX DEVELOPER', tone: 'heavy' },
-  { label: 'FULLSTACK DEVELOPER', tone: 'light' },
-  { label: 'CREATIVE DEVELOPER', tone: 'outline' },
-  { label: 'FRONTEND DEVELOPER' },
-  { label: 'Interactive Designer', tone: 'serif' },
-  { label: 'DIGITAL CREATOR', tone: 'accent' },
+  { label: 'FULL-STACK DEVELOPER', tone: 'heavy' },
+  { label: 'interfaces', tone: 'serif' },
+  { label: 'RELIABLE SYSTEMS', tone: 'outline' },
+  { label: 'CREATIVE ENGINEERING', tone: 'accent' },
 ];
-
-const manifesto = [
-  { label: 'DESIGN WITH INTENTION', tone: 'outline' },
-  { label: 'BUILD WITH CURIOSITY' },
-  { label: 'Explore what’s next', tone: 'serif' },
-];
-
-const stack = ['TypeScript', 'React', 'Next.js', 'Tauri', 'Swift', 'Python', 'Git', 'Vercel'];
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
@@ -64,54 +58,40 @@ export default function Portfolio() {
     <span className="custom-cursor" ref={cursor} aria-hidden="true"><i /></span>
     <div className="scroll-progress" aria-hidden="true" />
     <SpatialField />
+    <TechLayer />
     <main id="main">
       <section className="hero section-frame" id="index" aria-labelledby="hero-title" data-hero>
-        <ShaderArt className="hero-field" speed={0.45} intensity={0.34} scale={1.15} interactive={false} />
-        <div className="hero-grid" data-reveal aria-hidden="true"><span>INDEX / 01</span><span>EXPERIMENTAL PRACTICE</span><span>INDONESIA</span></div>
+        <div className="hero-grid" data-reveal aria-hidden="true"><span>ISSUE No. 01</span><span>THE DEVELOPER COVER</span><span>{siteConfig.location}</span></div>
         <div className="hero-title-wrap">
-          <span className="eyebrow hero-eyebrow" data-reveal style={delay(70)}><i className="status-dot" /> DIGITAL CREATOR <span>/</span> DEVELOPER</span>
-          <h1 id="hero-title" data-reveal="hero-mask" style={delay(150)}>ndess</h1>
-          <div className="hero-sculpture" aria-hidden="true" data-parallax="44" data-parallax-rot="7"><span className="sculpture-loop loop-one" /><span className="sculpture-loop loop-two" /><span className="sculpture-ball" /><span className="sculpture-pin" /></div>
+          <p className="hero-wordmark" data-reveal="hero-mask" style={delay(100)}>ndess</p>
+          <span className="eyebrow hero-eyebrow" data-reveal style={delay(200)}>ndess — Full-Stack Developer</span>
         </div>
         <div className="hero-lower">
-          <h2 data-reveal style={delay(330)}>BUILDING DIGITAL EXPERIENCES.<br /><span>EXPLORING WHAT’S NEXT.</span></h2>
-          <p className="hero-description" data-reveal style={delay(440)}>An independent developer exploring the intersection of technology, design, and creative experimentation.</p>
-          <div className="hero-foot" data-reveal style={delay(540)}><span className="availability"><i className="status-dot" />{siteConfig.availability}</span><span>{siteConfig.location}</span><a href="#work" className="scroll-cue">SCROLL TO EXPLORE <b>↓</b></a></div>
+          <h1 id="hero-title" data-reveal style={delay(300)}>BUILDING <em>digital</em> EXPERIENCES, <span>FROM FRONT TO BACK.</span></h1>
+          <div className="sheet hero-intro" data-reveal style={delay(420)}>
+            <p>I build digital experiences by combining thoughtful interfaces, reliable systems, and creative engineering.</p>
+            <a href="#work" className="scroll-cue">OPEN THE ARCHIVE <b>↓</b></a>
+          </div>
         </div>
-        <div className="hero-index" aria-hidden="true"><span>FIELD NOTE</span><b>NO. 001</b></div>
+        <div className="hero-previews" aria-hidden="true">
+          {projects.filter((p) => p.tier === 'featured').map((p, i) => <div key={p.number} className={`hero-preview preview-${i + 1}`} data-parallax={i ? -38 : 44} data-parallax-rot={i ? -3 : 7}><ProjectStudy project={p} /><span className="note">{p.name}</span></div>)}
+        </div>
+        <span className="note hero-note" aria-hidden="true">front ↔ back</span>
       </section>
 
-      <Marquee className="roles-marquee" speed={52}>
+      <Marquee className="roles-marquee" speed={48}>
         {roles.map((role) => <span key={role.label} className="role" data-tone={role.tone}>{role.label}</span>).flatMap((item, index) => [item, <span key={`sep-${index}`} className="marquee-sep" aria-hidden="true">✳</span>])}
       </Marquee>
 
-      <section className="work section-frame" id="work" aria-labelledby="work-title">
-        <FloatingText text="DEVELOP" className="float-develop" duration={26} rotate={-7} depth={11} />
-        <div className="section-head" data-reveal><span className="eyebrow"><i>01</i> SELECTED WORK</span><span className="section-count">A FEW THINGS MADE <b>↘</b></span></div>
-        <div className="section-title-line">
-          <h2 id="work-title" data-reveal="mask">
-            <span className="mask-line"><span>Selected</span></span>
-            <span className="mask-line" style={{ '--li': 1 } as CSSProperties}><span><em>work.</em></span></span>
-          </h2>
-          <p data-reveal style={delay(280)}>Digital products, interface ideas,<br />and the spaces between them.</p>
-        </div>
-        <FloatingText text="WORK" className="float-work" duration={31} rotate={4} depth={6} />
-        <ProjectList />
-        <div className="work-end"><span>FOUR PROJECTS / SELECTED</span><span>SCROLL TO CONTINUE ↓</span></div>
-      </section>
-
       <About />
-      <Marquee className="manifesto-marquee" speed={34} reverse>
-        {manifesto.map((item) => <span key={item.label} className="manifesto" data-tone={item.tone}>{item.label}</span>).flatMap((item, index) => [item, <span key={`msep-${index}`} className="manifesto-sep" aria-hidden="true" />])}
-      </Marquee>
-      <Experiments />
+      <Expertise />
 
-      <section className="stack section-frame" aria-label="Technologies of interest">
-        <div className="stack-label" data-reveal><span className="eyebrow"><i>04</i> TOOLS / IN PROGRESS</span><span>TECHNOLOGIES OF INTEREST</span></div>
-        <div className="stack-words">{stack.map((item, index) => <span key={item} data-reveal style={delay(index * 45)}><i>0{index + 1}</i>{item}</span>)}</div>
-        <p data-reveal style={delay(340)}>Tools I’m exploring and learning with.</p>
+      <section className="work" id="work" aria-labelledby="work-title">
+        <ProjectList />
       </section>
 
+      <Experiments />
+      <Journey />
       <Contact />
     </main>
     <Footer />

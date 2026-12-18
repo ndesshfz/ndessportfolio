@@ -21,7 +21,7 @@ type Layer = {
   shiftX: number;
   /** Last published 0..1 travel, so progress writes are gated like the rest. */
   progress: number;
-  /** `data-pin`: travel is measured across the sticky range, not the element. */
+  /** `data-rail`: travel is measured across the sticky range, not the element. */
   pin: boolean;
   pinTop: number;
   pinSpan: number;
@@ -87,15 +87,13 @@ export function useSpatialMotion() {
         // section never inherits a half-faded object.
         heroSpan = Math.max(1, hero.offsetHeight * 0.85);
       }
-      layers = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax], [data-parallax-x], [data-pin]')).map((node) => {
+      layers = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax], [data-parallax-x], [data-rail]')).map((node) => {
         const top = documentTop(node);
         const span = Math.max(1, node.offsetHeight);
-        // A pinned scene travels only while it is stuck: the row scrolls, the
-        // preview does not. Measuring progress over the element's own height
-        // would dilute the scrub to a couple of percent.
-        const pin = node.hasAttribute('data-pin');
-        const row = pin ? (node.parentElement as HTMLElement | null) : null;
-        const pinSpan = row ? Math.max(1, row.offsetHeight - span) : 1;
+        // A rail travels only while its view is stuck, so progress runs across
+        // the section's height minus one screen.
+        const pin = node.hasAttribute('data-rail');
+        const pinSpan = pin ? Math.max(1, node.offsetHeight - (innerHeight || 1)) : 1;
         return {
           node,
           speed: Number(node.dataset.parallax) || 0,
@@ -108,9 +106,7 @@ export function useSpatialMotion() {
           shiftX: Number.NaN,
           progress: Number.NaN,
           pin,
-          // The sticky offset the preview sits at, so progress 0 is the moment
-          // it becomes stuck rather than the moment it enters the viewport.
-          pinTop: top - (innerHeight || 1) * 0.14,
+          pinTop: top,
           pinSpan,
         };
       });

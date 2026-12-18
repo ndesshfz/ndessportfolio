@@ -17,7 +17,7 @@ export default function Experiments() {
   const [colorIndex, setColorIndex] = useState(0);
   return <section className="experiments section-frame" id="experiments" aria-labelledby="experiments-title">
     <FloatingText text="EXPERIMENT" className="float-experiment" duration={28} rotate={-4} depth={12} />
-    <div className="section-head" data-reveal><span className="eyebrow"><i>03</i> EXPERIMENTS / PLAYGROUND</span><span className="section-count">LIVE INPUT / LOCAL ONLY</span></div>
+    <div className="section-head" data-reveal><span className="eyebrow"><i>04</i> EXPERIMENTS / PLAYGROUND</span><span className="section-count">LIVE INPUT / LOCAL ONLY</span></div>
     <div className="section-title-line">
       <h2 id="experiments-title" data-reveal="mask">
         <span className="mask-line"><span>Small</span></span>

@@ -19,17 +19,18 @@ export default function Contact() {
   const onLeave = () => { if (cta.current) { cta.current.style.translate = '0 0'; cta.current.style.rotate = '0deg'; } };
   return <section className="contact section-frame" id="contact" aria-labelledby="contact-title">
     <FloatingText text="CREATE" className="float-create" duration={23} rotate={6} depth={9} />
-    <div className="section-head" data-reveal><span className="eyebrow"><i>05</i> OPEN CHANNEL</span><span className="section-count">SOMETHING ON YOUR MIND?</span></div>
+    <div className="section-head" data-reveal><span className="eyebrow"><i>06</i> THE LAST PAGE</span><span className="section-count">LET’S BUILD SOMETHING</span></div>
     <div className="contact-object" aria-hidden="true" data-parallax="18" data-parallax-x="-10"><span /><i /></div>
     <h2 id="contact-title" data-reveal="mask">
-      <span className="mask-line"><span>HAVE AN IDEA?</span></span>
-      <span className="mask-line" style={{ '--li': 1 } as CSSProperties}><span><em>LET’S BUILD</em></span></span>
-      <span className="mask-line" style={{ '--li': 2 } as CSSProperties}><span className="contact-outline">SOMETHING.</span></span>
+      <span className="mask-line"><span>LET’S MAKE</span></span>
+      <span className="mask-line" style={{ '--li': 1 } as CSSProperties}><span><em>something</em></span></span>
+      <span className="mask-line" style={{ '--li': 2 } as CSSProperties}><span className="contact-outline">THAT MATTERS.</span></span>
     </h2>
-    <div className="contact-bottom">
+    <div className="contact-bottom sheet">
       <p data-reveal style={delay(160)}>Good ideas begin as a conversation.<br />Bring yours along.</p>
-      <div className="contact-links" data-reveal style={delay(240)}>{siteConfig.email ? <a ref={cta} className="contact-cta" href={`mailto:${siteConfig.email}`} aria-label={`Email ${siteConfig.email}`} onPointerMove={onMove} onPointerLeave={onLeave}>{siteConfig.email}<span>↗</span></a> : <span className="contact-cta contact-unconfigured">ADD EMAIL ADDRESS</span>}
-        <div className="social-links">{[['GITHUB', siteConfig.github], ['INSTAGRAM', siteConfig.instagram]].map(([label, url]) => url ? <a href={url} key={label} target="_blank" rel="noreferrer">{label} ↗</a> : <span key={label}>{label} / ADD URL</span>)}{siteConfig.otherSocials.map((item) => item.url ? <a key={item.label} href={item.url} target="_blank" rel="noreferrer">{item.label} ↗</a> : <span key={item.label}>{item.label} / ADD URL</span>)}</div>
+      <div className="contact-links" data-reveal style={delay(240)}>
+        {siteConfig.email && <a ref={cta} className="contact-cta" href={`mailto:${siteConfig.email}`} aria-label={`Email ${siteConfig.email}`} onPointerMove={onMove} onPointerLeave={onLeave}>{siteConfig.email}<span>↗</span></a>}
+        <div className="social-links">{[{ label: 'GITHUB', url: siteConfig.github }, { label: 'INSTAGRAM', url: siteConfig.instagram }, ...siteConfig.otherSocials].filter((item) => item.url).map((item) => <a href={item.url} key={item.label} target="_blank" rel="noreferrer">{item.label} ↗</a>)}</div>
       </div>
     </div>
   </section>;
